@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RxPath | Subject</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Space+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f3e8;--cream2:#efe9d8;--ink:#161616;--yellow:#f4b41a;--orange:#e8890c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.6}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2.5rem;background:rgba(247,243,232,.85);backdrop-filter:blur(8px)}
+.logo{font-family:"Caveat Brush",cursive;font-size:2rem;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--orange)}
+.mono{font-family:"Space Mono",monospace;text-transform:uppercase;font-size:.8rem;letter-spacing:1px}
+.back{font-family:"Space Mono",monospace;font-size:.75rem;text-transform:uppercase;background:var(--ink);color:var(--yellow);padding:.6rem 1.2rem;border-radius:999px;text-decoration:none}
+.hero{padding:9rem 5vw 5rem;background:linear-gradient(180deg,#e6dfcb,#ece6d3);text-align:center;position:relative}
+.hero .num{color:var(--orange)}
+.hero h1{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(3.2rem,10vw,8.5rem);line-height:.95;color:#fff;margin:.8rem 0 0}
+.hero .tag{font-family:"Caveat Brush",cursive;font-size:clamp(2rem,4.5vw,3.5rem);display:inline-block;transform:rotate(-4deg);margin-top:-.5rem}
+.wave{display:block;width:100%;height:90px;margin-top:-89px;position:relative}
+main{max-width:1000px;margin:0 auto;padding:4rem 5vw 6rem}
+.intro{font-size:1.25rem;max-width:760px;margin:0 auto 4rem;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.box{border:1px solid #b9b19a;border-radius:24px;padding:2rem}
+.box h2{font-family:Anton,sans-serif;text-transform:uppercase;font-size:2rem;line-height:1;margin:.4rem 0 1rem}
+.box .mono{color:var(--orange)}
+.box ul{list-style:none}
+.box li{padding:.55rem 0;border-bottom:1px dashed #cfc7b0}
+.box li:last-child{border-bottom:0}
+.box li::before{content:"";display:inline-block;width:18px;height:8px;border-radius:8px;background:linear-gradient(90deg,#fff 50%,var(--yellow) 50%);border:1px solid #d9cfb2;margin-right:.7rem;vertical-align:middle}
+.wide{grid-column:1/-1;background:var(--ink);color:var(--cream);border:0}
+.wide .mono{color:var(--yellow)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chips span{font-family:"Space Mono",monospace;font-size:.75rem;text-transform:uppercase;border:1px solid var(--yellow);padding:.4rem .9rem;border-radius:999px}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;flex-wrap:wrap}
+.pager a{flex:1;min-width:220px;text-decoration:none;color:var(--ink);border:2px solid var(--yellow);border-radius:999px;padding:1.1rem 1.6rem;transition:background .2s}
+.pager a:hover{background:var(--yellow)}
+.pager a span{display:block;font-family:Anton,sans-serif;text-transform:uppercase;font-size:1.4rem}
+.pager .next{text-align:right}
+.all{margin-top:4rem;text-align:center}
+.all .chips{justify-content:center;margin-top:1rem}
+.all .chips a{font-family:Anton,sans-serif;text-transform:uppercase;text-decoration:none;color:var(--ink);border:2px solid var(--yellow);padding:.6rem 1.2rem;border-radius:999px}
+.all .chips a.on,.all .chips a:hover{background:var(--yellow)}
+footer{background:var(--ink);color:#8d887a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:2rem 5vw}
+footer a{color:var(--yellow);text-decoration:none}
+@media (max-width:700px){.grid{grid-template-columns:1fr}nav{padding:1rem 1.2rem}}
+</style>
+</head>
+<body>
+<nav>
+<a class="logo" href="index.html">Rx<b>Path</b></a>
+<a class="back" href="index.html#study">&larr; All subjects</a>
+</nav>
+
+<header class="hero">
+<p class="mono num" id="num"></p>
+<h1 id="name"></h1>
+<span class="tag" id="tag"></span>
+</header>
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 C160 0 260 85 420 50 C580 15 640 80 800 60 C960 40 1020 5 1160 30 C1290 55 1380 35 1440 40 V90 H0Z" fill="#f7f3e8"/></svg>
+
+<main>
+<p class="intro" id="intro"></p>
+<div class="grid">
+<div class="box"><span class="mono">What you learn</span><h2>Key topics</h2><ul id="topics"></ul></div>
+<div class="box"><span class="mono">Why it matters</span><h2>In practice</h2><ul id="why"></ul></div>
+<div class="box wide"><span class="mono">Where it is used</span><h2>Career link</h2><p id="career" style="margin-bottom:1.2rem"></p><div class="chips" id="jobs"></div></div>
+</div>
+<div class="pager"><a id="prev" href="#"></a><a id="next" class="next" href="#"></a></div>
+<div class="all"><p class="mono">All subjects</p><div class="chips" id="allchips"></div></div>
+</main>
+
+<footer>
+<span>&copy; 2026 Mohammad Abuzar &mdash; RxPath</span>
+<span><a href="tel:+918446786768">+91 84467 86768</a> &bull; <a href="https://www.linkedin.com/in/Mohammad-Abuzar-192489154" target="_blank" rel="noopener">LinkedIn</a></span>
+</footer>
+
+<script>
+var T=[
+{k:"pharmacology",n:"Pharmacology",g:"how drugs act on the body",
+i:"Pharmacology is the study of how medicines work: what a drug does to the body, what the body does to the drug, and why the same dose can affect two people differently. It is the backbone of every pharmacy degree.",
+t:["Pharmacodynamics: how drugs act on receptors and enzymes","Pharmacokinetics: absorption, distribution, metabolism and excretion","Drugs for the nervous system, heart, infections and cancer","Dose and response, and therapeutic index","Side effects, adverse reactions and drug interactions","Experimental pharmacology and bioassays"],
+w:["Explains why a medicine is chosen for a disease","Helps you spot dangerous drug combinations","Lets you advise patients on side effects","Guides safe dosing for children, elderly and pregnant patients"],
+c:"Pharmacology knowledge is used every day in hospitals and clinical work, and it is central to drug research and safety monitoring.",
+j:["Clinical pharmacist","Pharmacovigilance","Clinical research","Drug R&D","Medical affairs"]},
+{k:"pharmaceutics",n:"Pharmaceutics",g:"turning a drug into a medicine",
+i:"Pharmaceutics is the science of turning an active drug into a usable medicine, such as a tablet, capsule, syrup, injection or cream, so that it is stable, safe and releases the drug the right way.",
+t:["Dosage forms: tablets, capsules, liquids, semisolids","Physical pharmacy: solubility, pH, particle size","Novel drug delivery systems (controlled and sustained release)","Biopharmaceutics: how formulation affects absorption","Packaging, stability and shelf life","Sterile products and injections"],
+w:["Decides how fast and how long a medicine works","Makes medicines easier to take, like flavoured syrups for kids","Keeps medicines stable until their expiry date","Explains why some tablets must not be crushed"],
+c:"Pharmaceutics is the core subject for anyone working in medicine manufacturing and formulation research.",
+j:["Formulation scientist","Production","R&D","Quality control","Technology transfer"]},
+{k:"pharmacognosy",n:"Pharmacognosy",g:"medicines from nature",
+i:"Pharmacognosy is the study of medicines that come from natural sources such as plants, animals, fungi and minerals. Many modern drugs, like morphine, digoxin and aspirin's ancestor, began as natural products.",
+t:["Identification of crude drugs","Plant constituents: alkaloids, glycosides, tannins, oils","Extraction and isolation of active compounds","Herbal medicines and standardisation","Ayurveda, Unani and other traditional systems","Quality testing and adulteration of herbal drugs"],
+w:["Helps judge the quality and safety of herbal products","Explains herb and drug interactions","Supports discovery of new drugs from nature","Important for the growing herbal and nutraceutical market"],
+c:"Pharmacognosy leads to work in herbal and nutraceutical companies, natural product research and quality testing.",
+j:["Herbal industry","Nutraceuticals","Phytochemistry research","Quality control","Cosmetics"]},
+{k:"medicinal-chemistry",n:"Medicinal Chemistry",g:"designing new drug molecules",
+i:"Medicinal chemistry is about designing and making drug molecules. It connects a drug's chemical structure to how well it works, how safe it is and how the body handles it.",
+t:["Structure activity relationship (SAR)","Synthesis of important drug classes","Drug design and computer aided drug design","Prodrugs and how molecules are modified","Drug metabolism at the chemical level","Organic chemistry foundations"],
+w:["Explains why small changes in a molecule change its effect","Is the starting point of every new medicine","Helps understand generic and branded drug chemistry","Builds problem solving for research careers"],
+c:"Medicinal chemistry is the key subject for drug discovery and chemical research roles.",
+j:["Drug discovery","Synthetic chemist","Computational chemistry","Analytical R&D","Ph.D research"]},
+{k:"anatomy",n:"Anatomy",g:"the map of the human body",
+i:"Human anatomy and physiology teach how the body is built and how it works normally. You need this map before you can understand what goes wrong in disease and how medicines fix it.",
+t:["Cells, tissues and organ systems","Nervous, heart and blood vessel, and respiratory systems","Digestive, kidney and urinary systems","Hormones and the endocrine system","Muscles, bones and joints","Blood and immunity basics"],
+w:["Shows where and how a drug reaches its target","Helps you understand doctors' notes and diagnoses","Explains why some routes, like injections, act faster","Builds the base for pharmacology and clinical subjects"],
+c:"Anatomy and physiology are used across all patient facing roles and in understanding clinical trial data.",
+j:["Hospital pharmacy","Clinical pharmacy","Clinical research","Medical writing","Teaching"]},
+{k:"biochemistry",n:"Biochemistry",g:"the chemistry of life",
+i:"Biochemistry studies the chemical reactions inside living cells: how food becomes energy, how proteins and enzymes work, and how genes control the body.",
+t:["Carbohydrate, fat and protein metabolism","Enzymes and how drugs block them","Vitamins and minerals","DNA, RNA and protein synthesis","Clinical lab tests: sugar, liver and kidney function","Basics of biotechnology"],
+w:["Explains diseases like diabetes at the cell level","Helps read and explain lab reports","Shows how many drugs work by blocking enzymes","Base for biotech medicines like insulin and vaccines"],
+c:"Biochemistry supports work in biotech, diagnostics and clinical labs.",
+j:["Biotech industry","Diagnostics","Clinical labs","Research","Biologics"]},
+{k:"microbiology",n:"Microbiology",g:"the invisible world",
+i:"Pharmaceutical microbiology studies bacteria, viruses and fungi: how they cause disease, how to kill them, and how to keep medicines free from contamination.",
+t:["Bacteria, viruses, fungi and their growth","Sterilisation and disinfection methods","Antibiotics and how resistance develops","Microbial testing of medicines","Immunology and vaccines","Clean room and aseptic techniques"],
+w:["Key to choosing the right antibiotic","Fights antibiotic resistance through correct use","Keeps injections and eye drops sterile and safe","Essential for vaccine production"],
+c:"Microbiology is used in quality control labs, sterile manufacturing and infection control in hospitals.",
+j:["Microbiology QC","Sterile manufacturing","Vaccine industry","Infection control","Research"]},
+{k:"clinical-pharmacy",n:"Clinical Pharmacy",g:"medicines at the bedside",
+i:"Clinical pharmacy is where the pharmacist works with doctors and nurses to make sure each patient gets the best and safest medicine plan. It is the main focus of the Pharm.D course.",
+t:["Reviewing prescriptions and treatment plans","Therapeutic drug monitoring","Patient counselling and adherence","Managing drug interactions and adverse events","Evidence based medicine","Care for special groups: children, elderly, kidney patients"],
+w:["Reduces medication errors in hospitals","Improves results for patients with long term diseases","Makes the pharmacist part of the healthcare team","Saves cost by avoiding unnecessary medicines"],
+c:"Clinical pharmacy leads to hospital and ward roles in India and abroad, and is highly valued in the Gulf, USA and UK.",
+j:["Clinical pharmacist","Hospital pharmacist","Drug information","Work abroad","Clinical research"]},
+{k:"toxicology",n:"Toxicology",g:"when medicines become poisons",
+i:"Toxicology studies harmful effects of chemicals and drugs on the body. Every medicine can be a poison at the wrong dose, so pharmacists must know the limits and the antidotes.",
+t:["Dose and toxicity, and safe limits","Common poisonings and their antidotes","Drug overdose management","Toxicity testing of new medicines","Environmental and industrial toxins","Basics of forensic toxicology"],
+w:["Helps handle poisoning and overdose cases","Ensures new drugs are tested for safety","Supports poison information services","Important for drug safety careers"],
+c:"Toxicology is used in drug safety, preclinical testing and regulatory work.",
+j:["Drug safety","Preclinical research","Regulatory toxicology","Poison information","Forensics"]},
+{k:"pharmacy-law",n:"Pharmacy Law",g:"the rules that protect patients",
+i:"Pharmacy law and ethics cover the rules for making, selling and dispensing medicines, and the professional conduct expected from a pharmacist. In India this includes the Pharmacy Act and the Drugs and Cosmetics Act.",
+t:["Pharmacy Act and pharmacist registration","Drugs and Cosmetics Act and rules","Narcotic drugs and controlled substances","Licences for manufacturing and retail","Drug pricing and patents","Professional ethics and code of conduct"],
+w:["Needed to legally run a pharmacy","Prevents misuse of controlled medicines","Protects patients from fake and substandard drugs","Base for regulatory and inspector careers"],
+c:"Pharmacy law opens doors to regulatory affairs and government roles like drug inspector.",
+j:["Regulatory affairs","Drug inspector","Compliance","Retail pharmacy owner","Licensing"]},
+{k:"biostatistics",n:"Biostatistics",g:"making sense of data",
+i:"Biostatistics applies statistics to health and medicine. It tells us whether a new drug really works or whether the result happened by chance.",
+t:["Mean, median, variation and distributions","Sampling and study design","Hypothesis testing and p values","Correlation and regression","Clinical trial data analysis","Research methodology"],
+w:["Lets you read and judge research papers","Decides if a clinical trial result is real","Essential for evidence based practice","Needed for M.Pharm and Ph.D projects"],
+c:"Biostatistics is valued in clinical research, data management and pharmacoepidemiology.",
+j:["Clinical data management","Biostatistician","Clinical research","Pharmacoepidemiology","Research"]},
+{k:"hospital-pharmacy",n:"Hospital Pharmacy",g:"the pharmacy that never sleeps",
+i:"Hospital pharmacy covers how medicines are bought, stored, prepared and supplied inside a hospital, from the central store to the patient's bed.",
+t:["Hospital formulary and drug committees","Purchasing, storage and inventory","Unit dose and ward supply systems","IV admixtures and sterile preparations","Handling narcotics and emergency drugs","Medication safety and error reporting"],
+w:["Keeps life saving medicines always available","Prevents dispensing and dosing errors","Controls cost of medicines in hospitals","Supports doctors and nurses round the clock"],
+c:"Hospital pharmacy leads directly to jobs in private and government hospitals in India and abroad.",
+j:["Hospital pharmacist","Store in charge","Government hospital jobs","Work abroad","Healthcare administration"]}
+];
+var q=new URLSearchParams(location.search).get("t")||T[0].k;
+var idx=T.findIndex(function(x){return x.k===q});if(idx<0)idx=0;
+var d=T[idx];
+document.title="RxPath | "+d.n;
+document.getElementById("num").textContent="Subject "+String(idx+1).padStart(2,"0")+" of "+T.length;
+document.getElementById("name").textContent=d.n;
+document.getElementById("tag").textContent=d.g;
+document.getElementById("intro").textContent=d.i;
+document.getElementById("career").textContent=d.c;
+function list(id,a){var el=document.getElementById(id);a.forEach(function(s){var li=document.createElement("li");li.textContent=s;el.appendChild(li)})}
+list("topics",d.t);list("why",d.w);
+var jobs=document.getElementById("jobs");d.j.forEach(function(s){var sp=document.createElement("span");sp.textContent=s;jobs.appendChild(sp)});
+var p=T[(idx-1+T.length)%T.length],n=T[(idx+1)%T.length];
+var pv=document.getElementById("prev");pv.href="topic.html?t="+p.k;pv.innerHTML="<small class='mono'>&larr; Previous</small><span>"+p.n+"</span>";
+var nx=document.getElementById("next");nx.href="topic.html?t="+n.k;nx.innerHTML="<small class='mono'>Next &rarr;</small><span>"+n.n+"</span>";
+var all=document.getElementById("allchips");T.forEach(function(x,i){var a=document.createElement("a");a.href="topic.html?t="+x.k;a.textContent=x.n;if(i===idx)a.className="on";all.appendChild(a)});
+</script>
+</body>
+</html>
