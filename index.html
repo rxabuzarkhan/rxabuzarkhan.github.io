@@ -59,6 +59,14 @@ section{padding:6rem 5vw;position:relative}
 .pill:nth-child(4n){transform:rotate(-24deg)}
 .pill.dot{width:62px;height:62px;padding:0;display:grid;place-items:center;font-family:"Caveat Brush",cursive;text-transform:none;font-size:1.4rem}
 .pill:hover{transform:rotate(0) scale(1.08);background:var(--yellow)}
+a.pill{text-decoration:none;cursor:pointer}
+.hint{text-align:center;margin-top:2.5rem;color:#8d887a}
+.contact{background:var(--yellow);text-align:center}
+.contact h2{font-size:clamp(3rem,7vw,6rem)}
+.contact .script{display:block;transform:rotate(-4deg);font-size:.6em}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-top:2.5rem}
+.links a{font-family:"Space Mono",monospace;font-weight:700;text-transform:uppercase;font-size:.85rem;text-decoration:none;padding:1.1rem 2rem;border:2px solid var(--ink);border-radius:999px;transition:background .2s,color .2s}
+.links a:hover{background:var(--ink);color:var(--yellow)}
 .ways{max-width:1200px;margin:0 auto}
 .ways .script{font-size:clamp(2.5rem,5vw,4.5rem);display:block;transform:rotate(-5deg);margin-bottom:-1.5rem;position:relative;z-index:2}
 .ways h2{font-size:clamp(3rem,8vw,7.5rem);background:linear-gradient(100deg,#2f6b4f 0%,#4f9a6f 25%,#f4b41a 50%,#e8890c 70%,#a23b1b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -124,7 +132,9 @@ nav{padding:1rem 1.2rem}
 <a href="#study" onclick="toggleMenu()">What you study</a>
 <a href="#path" onclick="toggleMenu()">Education path</a>
 <a href="#scope" onclick="toggleMenu()">Career scope</a>
+<a href="#contact" onclick="toggleMenu()">Contact</a>
 </div>
+
 <header class="hero">
 <div>
 <h1 class="display"><span>A new look</span><span>at a familiar</span><span>profession</span></h1>
@@ -171,11 +181,12 @@ nav{padding:1rem 1.2rem}
 <p class="kicker mono">The subjects</p>
 <h2 class="title display reveal"><span class="script">what goes inside</span>a pharmacist</h2>
 <div class="pills reveal">
-<span class="pill">Pharmacology</span><span class="pill dot">Rx</span><span class="pill">Pharmaceutics</span><span class="pill dot">mg</span>
-<span class="pill">Pharmacognosy</span><span class="pill">Medicinal Chemistry</span><span class="pill dot">pH</span><span class="pill">Anatomy</span>
-<span class="pill">Biochemistry</span><span class="pill dot">ml</span><span class="pill">Microbiology</span><span class="pill">Clinical Pharmacy</span>
-<span class="pill dot">IV</span><span class="pill">Toxicology</span><span class="pill">Pharmacy Law</span><span class="pill dot">%</span><span class="pill">Biostatistics</span><span class="pill">Hospital Pharmacy</span>
+<a class="pill" href="topic.html?t=pharmacology">Pharmacology</a><span class="pill dot">Rx</span><a class="pill" href="topic.html?t=pharmaceutics">Pharmaceutics</a><span class="pill dot">mg</span>
+<a class="pill" href="topic.html?t=pharmacognosy">Pharmacognosy</a><a class="pill" href="topic.html?t=medicinal-chemistry">Medicinal Chemistry</a><span class="pill dot">pH</span><a class="pill" href="topic.html?t=anatomy">Anatomy</a>
+<a class="pill" href="topic.html?t=biochemistry">Biochemistry</a><span class="pill dot">ml</span><a class="pill" href="topic.html?t=microbiology">Microbiology</a><a class="pill" href="topic.html?t=clinical-pharmacy">Clinical Pharmacy</a>
+<span class="pill dot">IV</span><a class="pill" href="topic.html?t=toxicology">Toxicology</a><a class="pill" href="topic.html?t=pharmacy-law">Pharmacy Law</a><span class="pill dot">%</span><a class="pill" href="topic.html?t=biostatistics">Biostatistics</a><a class="pill" href="topic.html?t=hospital-pharmacy">Hospital Pharmacy</a>
 </div>
+<p class="hint mono">Tap any subject to learn what it is about</p>
 </section>
 
 <section>
@@ -188,6 +199,7 @@ nav{padding:1rem 1.2rem}
 </div>
 </div>
 </section>
+
 <div class="marquee" aria-hidden="true"><div class="track">
 <span>Patient care</span><span>&bull; safety &bull;</span><span>Science</span><span>&bull; trust &bull;</span><span>Research</span><span>&bull; healing &bull;</span>
 <span>Patient care</span><span>&bull; safety &bull;</span><span>Science</span><span>&bull; trust &bull;</span><span>Research</span><span>&bull; healing &bull;</span>
@@ -231,9 +243,20 @@ nav{padding:1rem 1.2rem}
 <a class="btn reveal" href="#path">Back to education path</a>
 </section>
 
+<section id="contact" class="contact">
+<p class="mono" style="margin-bottom:1rem">Contact</p>
+<h2 class="display reveal"><span class="script">have a question?</span>Let us talk</h2>
+<p class="reveal" style="max-width:520px;margin:1.2rem auto 0">Questions about pharmacy courses, admissions or careers? Reach out directly.</p>
+<div class="links reveal">
+<a href="tel:+918446786768">Call +91 84467 86768</a>
+<a href="https://wa.me/918446786768" target="_blank" rel="noopener">WhatsApp</a>
+<a href="https://www.linkedin.com/in/Mohammad-Abuzar-192489154" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</section>
+
 <footer>
 <span class="logo">Rx<b style="color:var(--yellow)">Path</b></span>
-<span class="mono">&copy; 2026 Abuzar Khan &mdash; made for future pharmacists</span>
+<span class="mono">&copy; 2026 Mohammad Abuzar &mdash; made for future pharmacists</span>
 </footer>
 
 <script>
